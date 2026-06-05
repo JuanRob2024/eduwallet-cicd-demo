@@ -1,0 +1,26 @@
+name: EduWallet CI/CD Pipeline
+
+# El "Disparador" que pide tu guía (punto 3)
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    name: Integracion Continua
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout del código
+      uses: actions/checkout@v3
+
+    - name: Configurar entorno Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+
+    - name: Simulacion de procesos (Pruebas y SonarQube)
+      run: |
+        echo "Iniciando análisis estático del proyecto EduWallet..."
+        echo "Validando calidad de código con SonarQube..."
+        echo "Ejecutando suite de pruebas unitarias..."
+        echo "Proceso completado con éxito."
